@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Side Panel Assistant",
+  "version": "1.0",
+  "description": "A Chrome extension that opens a side panel to interact with Gemini 3.1 Flash Lite",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabCapture"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "action": {
+    "default_title": "Open Gemini Side Panel"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "commands": {
+    "take-screenshot": {
+      "suggested_key": {
+        "default": "E"
+      },
+      "description": "Take a screenshot of current webpage"
+    },
+    "send-queue": {
+      "suggested_key": {
+        "default": "R"
+      },
+      "description": "Send queued screenshots to Gemini"
+    }
+  }
+}
